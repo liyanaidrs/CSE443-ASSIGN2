@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Security Enhancement Prototype</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="tg-app-container">
+
+    <!-- LEFT NAVIGATION BAR -->
+
+    <div class="tg-dock">
+
+        <div class="dock-item active">
+            <i class="fa-solid fa-comments"></i>
+            <span class="badge">8</span>
+        </div>
+
+        <div class="dock-item">
+            <i class="fa-solid fa-user"></i>
+            <span class="badge">2</span>
+        </div>
+
+        <div class="dock-item">
+            <i class="fa-solid fa-envelope-open"></i>
+            <span class="badge">9</span>
+        </div>
+
+        <div class="dock-item">
+            <i class="fa-solid fa-folder"></i>
+        </div>
+
+        <div class="dock-item">
+            <i class="fa-solid fa-gear"></i>
+        </div>
+
+    </div>
+
+    <!-- SIDEBAR -->
+
+    <div class="tg-sidebar">
+
+        <div class="sidebar-header">
+
+            <i class="fa-solid fa-bars menu-icon"></i>
+
+            <div class="search-container">
+
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+
+                <input
+                    type="text"
+                    placeholder="Search"
+                    disabled>
+
+            </div>
+
+        </div>
+
+        <div class="chat-list-scroll">
+
+            <!-- ARCHIVED -->
+
+            <div class="static-chat">
+
+                <div class="avatar">
+                    <i class="fa-solid fa-box-archive"></i>
+                </div>
+
+                <div class="chat-info">
+
+                    <div class="chat-title-row">
+
+                        <b>Archived Chats</b>
+
+                        <span class="time">
+                            12:41 PM
+                        </span>
+
+                    </div>
+
+                    <div class="chat-preview">
+
+                        UPPK PRA USM 21/22,
+                        Physics Class A...
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- MYCSD HUNTER USM -->
+
+            <div class="static-chat active-group">
+
+                <div class="avatar"
+                    style="background-color:#2b5278;">
+
+                    <i class="fa-solid fa-user-shield"></i>
+
+                </div>
+
+                <div class="chat-info">
+
+                    <div class="chat-title-row">
+
+                        <b>MyCSD HUNTER USM</b>
+
+                        <span class="time">
+                            Today
+                        </span>
+
+                    </div>
+
+                    <div class="chat-preview">
+
+                        🎯 RISK IT OR MISS IT :
+                        EARN WHILE YOUNG
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- SARAH -->
+
+            <div class="static-chat">
+
+                <div class="avatar user-av">
+                    S
+                </div>
+
+                <div class="chat-info">
+
+                    <div class="chat-title-row">
+
+                        <b>Sarah</b>
+
+                        <span class="time">
+                            10:24 AM
+                        </span>
+
+                    </div>
+
+                    <div class="chat-preview">
+
+                        Are you free today?
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- NEW GROUPS GENERATED HERE -->
+
+            <div id="newGroupArea"></div>
+
+        </div>
+
+        <!-- SIMULATION PANEL -->
+
+        <div class="simulation-control-desk">
+
+            <button
+                class="btn-scam"
+                id="simulateScamBtn"
+                onclick="receiveGroupInvite('scam')">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                Simulate Suspicious Group Invitation
+
+            </button>
+
+            <button
+                class="btn-safe"
+                id="simulateSafeBtn"
+                onclick="receiveGroupInvite('safe')">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                Simulate Trusted Group Invitation
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN WORKSPACE -->
+
+    <div class="tg-main-workspace">
+
+        <div class="workspace-header">
+
+            <div class="header-details">
+
+                <b id="activeChatHeaderTitle">
+                    Telegram Security Enhancement Prototype
+                </b>
+
+                <p id="activeChatHeaderStatus">
+                    Monitoring incoming group invitations
+                </p>
+
+            </div>
+
+            <div class="header-actions">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <i class="fa-solid fa-phone"></i>
+
+                <i class="fa-solid fa-ellipsis-vertical"></i>
+
+            </div>
+
+        </div>
+
+        <div id="chatWindow"
+            class="message-feed-container">
+
+            <div class="empty-state">
+
+                <i class="fa-solid fa-shield-halved network-icon-pulse"></i>
+
+                <h2>
+                    Real-Time Suspicious Group Invitation Detection
+                </h2>
+
+                <p>
+
+                    This prototype demonstrates a Telegram
+                    enhancement that automatically evaluates
+                    newly joined groups and calculates a
+                    security risk score in real time.
+
+                </p>
+
+                <br>
+
+                <p>
+
+                    The system analyses:
+
+                </p>
+
+                <br>
+
+                <div style="text-align:left; max-width:500px; margin:auto;">
+
+                    ✓ Inviter identity<br>
+                    ✓ Group creation age<br>
+                    ✓ Unknown member count<br>
+                    ✓ Suspicious link activity<br>
+                    ✓ Historical report records
+
+                </div>
+
+                <br>
+
+                <p>
+
+                    Select one of the simulation buttons to
+                    demonstrate the detection process.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
